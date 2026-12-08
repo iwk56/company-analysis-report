@@ -95,7 +95,7 @@ def test_openai_is_blocked_unless_live_allowed(monkeypatch):
 
     with pytest.raises(LlmError) as e:
         run(go())
-    assert "LLM_ALLOW_LIVE" in e.value.message and "sk-SECRET" not in e.value.message
+    assert "실제 AI 호출이 꺼져 있습니다" in e.value.message and "sk-SECRET" not in e.value.message
 
 
 def live_env(monkeypatch):

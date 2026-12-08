@@ -145,7 +145,7 @@ def test_create_list_detail_delete_flow(client):
     assert latest["revenue"] == 10000 and isinstance(latest["revenue"], int)
     assert detail["data_as_of"] == f"{THIS_YEAR}-12-31"  # 최근 실적이 없으면 기준 사업연도 말
     assert detail["recent_results"] is None and detail["recent_reason"]
-    assert set(detail["results"]) == {"ratios", "dupont", "cashflow", "signals", "comparison", "income", "cash"}
+    assert set(detail["results"]) == {"ratios", "dupont", "cashflow", "signals", "comparison", "income", "cash", "balance_details"}
     assert detail["results"]["ratios"][str(THIS_YEAR)]["debt_ratio"]["value"] is not None
     assert detail["sources"][0]["url"].startswith("https://dart.fss.or.kr/dsaf001/main.do?rcpNo=")
     assert len(detail["sources"]) == 5
@@ -158,7 +158,7 @@ def test_create_list_detail_delete_flow(client):
 def test_delete_removes_child_rows_but_keeps_company(client):
     rid = wait_done(client, create(client)["job_id"])["report_id"]
     before = counts()
-    assert before["financial_years"] == 5 and before["calc_results"] == 7 and before["sources"] == 5
+    assert before["financial_years"] == 5 and before["calc_results"] == 8 and before["sources"] == 5
     client.delete(f"/api/reports/{rid}")
     after = counts()
     assert after["reports"] == after["financial_years"] == after["calc_results"] == after["sources"] == 0

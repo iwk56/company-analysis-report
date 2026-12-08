@@ -6,6 +6,12 @@ from app import enrich
 
 
 @pytest.fixture(autouse=True)
+def _dummy_dart_key(monkeypatch):
+    """.env가 없는 환경(새로 받은 저장소)에서도 테스트가 돌도록 가짜 키를 넣는다."""
+    monkeypatch.setenv("DART_API_KEY", "test-dart-key")
+
+
+@pytest.fixture(autouse=True)
 def _no_live_stock_calls(monkeypatch):
     monkeypatch.delenv("DATA_GO_KR_KEY", raising=False)
 

@@ -228,7 +228,7 @@ def test_openai_blocked_marks_tasks_failed_but_report_still_opens(env, monkeypat
     monkeypatch.setenv("LLM_PROVIDER", "openai")
     monkeypatch.delenv("LLM_ALLOW_LIVE", raising=False)
     e = client.post(f"/api/reports/{report_id}/ai").json()["enrichments"]
-    assert e["extract_segments"]["status"] == "failed" and "LLM_ALLOW_LIVE" in e["extract_segments"]["message"]
+    assert e["extract_segments"]["status"] == "failed" and "실제 AI 호출이 꺼져 있습니다" in e["extract_segments"]["message"]
     assert client.get(f"/api/reports/{report_id}").status_code == 200
 
 
